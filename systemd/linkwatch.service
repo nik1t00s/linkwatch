@@ -1,0 +1,32 @@
+[Unit]
+Description=Local IPv4 internet connectivity monitor
+After=network.target
+StartLimitIntervalSec=300
+StartLimitBurst=4
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/linkwatch
+ExecStart=/usr/bin/python3 -B -m linkwatch serve
+Restart=on-failure
+RestartSec=15s
+TimeoutStopSec=25s
+KillMode=mixed
+DynamicUser=yes
+StateDirectory=linkwatch
+StateDirectoryMode=0700
+UMask=0077
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_NETLINK
+RestrictSUIDSGID=yes
+
+[Install]
+WantedBy=multi-user.target
