@@ -1,0 +1,1 @@
+"""Local internet connection monitor."""
