@@ -1,0 +1,6 @@
+{
+  "router": "192.168.1.254",
+  "dry_run": true,
+  "auto_reboot": false,
+  "isolation": null
+}
